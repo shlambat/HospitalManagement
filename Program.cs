@@ -17,7 +17,7 @@ builder.Services.AddEndpointsApiExplorer(); builder.Services.AddSwaggerGen();
 var connectionString = builder.Configuration.GetValue<string>("ConnectionStrings:Default") ?? "Server=(localdb)\\mssqllocaldb;Database=HospitalDb;Trusted_Connection=True;";
 
 builder.Services.AddDbContext<ApplicationDBContext>(opts => opts.UseSqlServer(connectionString));
-builder.Services.AddIdentity<IdentityUser, IdentityRole>()  
+builder.Services.AddIdentity<IdentityUser, IdentityRole>()
     .AddEntityFrameworkStores<ApplicationDBContext>()
     .AddDefaultTokenProviders();
 
